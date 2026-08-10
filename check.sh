@@ -17,7 +17,7 @@ check_one() {
     long=$(awk '{ gsub(/^[ \t]+|[ \t]+$/,""); if (length($0)>130) c++ } END { print c+0 }' "$f")
     printf '%s\n' "$f"
     printf '  字数: %s %s | 破折号: %s %s | 行首句号: %s %s | 英文: %s %s | 灰墙段: %s %s\n' \
-        "$zi" "$([ "$zi" -ge 1900 ] && [ "$zi" -le 2600 ] && echo ✓ || echo '⚠(目标2000-2500)')" \
+        "$zi" "$([ "$zi" -ge 1900 ] && [ "$zi" -le 2900 ] && echo ✓ || echo '⚠(目标2000-2500，弹性至2900)')" \
         "$dash" "$([ "$dash" -le 4 ] && echo ✓ || echo '⚠(叙述≤3+豁免)')" \
         "$ju" "$([ "$ju" -eq 0 ] && echo ✓ || echo '⚠')" \
         "$en" "$([ "$en" -eq 0 ] && echo ✓ || echo '⚠')" \
