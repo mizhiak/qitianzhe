@@ -10,7 +10,10 @@ cd "$(dirname "$0")" || exit 1
 check_one() {
     f="$1"
     [ -f "$f" ] || { echo "找不到: $f"; return 1; }
-    zi=$(python3 -c "import re,sys;print(len(re.sub(r'\s','',open(sys.argv[1],encoding='utf-8').read())))" "$f")
+    zi=$(python3 -c "import re,sys
+lines=[l for l in open(sys.argv[1],encoding='utf-8').read().split('\n') if l.strip()]
+if re.match(r'^(第\d+章|序章)',lines[0].strip()): lines=lines[1:]
+print(len(re.sub(r'\s','',''.join(lines))))" "$f")
     dash=$(grep -o '——' "$f" | wc -l)
     ju=$(grep -c '^。' "$f")
     en=$(grep -cP '[a-zA-Z]' "$f")
