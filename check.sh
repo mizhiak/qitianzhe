@@ -10,13 +10,13 @@ cd "$(dirname "$0")" || exit 1
 check_one() {
     f="$1"
     [ -f "$f" ] || { echo "找不到: $f"; return 1; }
-    zi=$(sed 's/[[:space:]]//g' "$f" | wc -m)
+    zi=$(python3 -c "import re,sys;print(len(re.sub(r'\s','',open(sys.argv[1],encoding='utf-8').read())))" "$f")
     dash=$(grep -o '——' "$f" | wc -l)
     ju=$(grep -c '^。' "$f")
     en=$(grep -cP '[a-zA-Z]' "$f")
     long=$(awk '{ gsub(/^[ \t]+|[ \t]+$/,""); if (length($0)>130) c++ } END { print c+0 }' "$f")
     printf '%s\n' "$f"
-    printf '  字数: %s %s | 破折号: %s %s | 行首句号: %s %s | 英文: %s %s | 灰墙段: %s %s\n' \
+    printf '  字数(≈番茄口径): %s %s | 破折号: %s %s | 行首句号: %s %s | 英文: %s %s | 灰墙段: %s %s\n' \
         "$zi" "$([ "$zi" -ge 1900 ] && [ "$zi" -le 2900 ] && echo ✓ || echo '⚠(目标2000-2500，弹性至2900)')" \
         "$dash" "$([ "$dash" -le 4 ] && echo ✓ || echo '⚠(叙述≤3+豁免)')" \
         "$ju" "$([ "$ju" -eq 0 ] && echo ✓ || echo '⚠')" \
